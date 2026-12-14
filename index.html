@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <title>Task Management</title>
+</head>
+
+<body id="body">
+
+    <div id="sideBar">
+        <h3><i class="fa-regular fa-square-check"></i>Task Manager</h3>
+        <button>Dashboard</button>
+    </div>
+
+    <div class="container">
+        <div id="nav">
+            <!-- <i class="fa-solid fa-bars"></i> -->
+            <!-- <i class="fa-solid fa-magnifying-glass" id="searchIcon"></i> -->
+            <input type="text" name="search-bar" id="search" placeholder="Search Task"><i
+                class="fa-solid fa-magnifying-glass" id="searchIcon"></i>
+        </div>
+        <div id="dashboard">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Manage your task efficiently and stay productive.</p>
+            </div>
+
+            <button id="btn">Add Tasks</button>
+        </div>
+
+        <div class="summary-grid">
+            <div id="totalDiv">
+                <h4>Total Tasks</h4>
+                <h2 id="totalTasks">0</h2>
+            </div>
+            <div id="pendingDiv">
+                <h4>Pending Tasks</h4>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+            <div id="progressDiv">
+                <h4>In Progress</h4>
+                <h2 id="inProgressTasks">0</h2>
+            </div>
+            <div id="CompleteDiv">
+                <h4>Completed</h4>
+                <h2 id="completedTasks">0</h2>
+            </div>
+        </div>
+
+        <p id="percent">
+
+        </p>
+
+        <div id="newList">
+
+        </div>
+
+        
+        <!-- Bottom Dashboard Sections -->
+        <div class="bottom-section">
+
+            <!-- Recent Activities -->
+            <div class="activity-card">
+
+                <div class="section-header">
+                    <h3><i class="fa-regular fa-clock"></i> Recent Activities</h3>
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="activity-list">
+
+                    <div class="activity-item">
+                        <span class="activity-dot blue"></span>
+                        <div>
+                            <h4>Task 'Design Login Page' updated</h4>
+                            <p>2 hours ago</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot green"></span>
+                        <div>
+                            <h4>Task 'API Integration' marked as completed</h4>
+                            <p>5 hours ago</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot red"></span>
+                        <div>
+                            <h4>Task 'User Authentication' deleted</h4>
+                            <p>1 day ago</p>
+                        </div>
+                    </div>
+
+                    <div class="activity-item">
+                        <span class="activity-dot purple"></span>
+                        <div>
+                            <h4>New task 'Fix Mobile Responsiveness' added</h4>
+                            <p>1 day ago</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Quick Filters -->
+            <div class="filter-card">
+
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-filter"></i> Quick Filters</h3>
+                </div>
+
+                <div class="filter-list">
+
+                    <button class="filter-btn high" data-filter="High">
+                        <i class="fa-solid fa-star"></i> High Priority
+                    </button>
+
+                    <button class="filter-btn pending" data-filter="Pending">
+                        <i class="fa-regular fa-circle"></i> Pending
+                    </button>
+
+                    <button class="filter-btn medium" data-filter="Medium">
+                        <i class="fa-solid fa-star"></i> Medium Priority
+                    </button>
+
+                    <button class="filter-btn progress" data-filter="In Progress">
+                        <i class="fa-solid fa-circle-dot"></i> In Progress
+                    </button>
+
+                    <button class="filter-btn low" data-filter="Low">
+                        <i class="fa-regular fa-circle"></i> Low Priority
+                    </button>
+
+                    <button class="filter-btn completed" data-filter="Completed">
+                        <i class="fa-solid fa-circle-check"></i> Completed
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Task Summary -->
+            <div class="summary-card">
+
+                <div class="section-header">
+                    <h3><i class="fa-solid fa-list"></i> Task Summary</h3>
+                </div>
+
+                <div class="summary-content">
+
+                    <div class="donut-chart">
+                        <div class="donut-center">
+                            <h2 id="completionPercent">0%</h2>
+                            <p>Completed</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-details">
+
+                        <div>
+                            <span class="summary-dot green"></span>
+                            <span>Completed</span>
+                            <strong id="completedCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="summary-dot blue"></span>
+                            <span>In Progress</span>
+                            <strong id="inProgressCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="summary-dot yellow"></span>
+                            <span>Pending</span>
+                            <strong id="pendingCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span class="summary-dot gray"></span>
+                            <span>Total</span>
+                            <strong id="totalCount">0</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="Add_Task">
+
+        <div id="task">
+            <h3>Add New Task</h3>
+            <i class="fa-solid fa-xmark" id="bar"></i>
+        </div>
+
+        <form id="taskForm">
+
+            <label for="Task">Title *</label>
+            <input type="text" name="name" id="Task" placeholder="Enter Task Title">
+            <p id="nameError"></p>
+
+            <label for="textarea">Description *</label>
+            <textarea name="description" id="textarea" placeholder="Enter Task Description"></textarea>
+            <p id="descriptionError"></p>
+
+            <label for="assigned">Assigned To *</label>
+            <select name="assignedPerson" id="assigned">
+                <option value="">Assign Task</option>
+                <option value="sandhiya">Sandhiya</option>
+                <option value="lokesh">Lokesh</option>
+                <option value="sindhu">Sindhu</option>
+                <option value="parasuraman">Parasuraman</option>
+                <option value="sangeetha">Sangeetha</option>
+                <option value="Akash">Akash</option>
+                <option value="prakash">Prakash</option>
+                <option value="sowmiya">Sowmiya</option>
+                <option value="sudhan">Sudhan</option>
+                <option value="ezhil">Ezhil</option>
+            </select>
+            <p id="assignedToError"></p>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="Priority">Priority</label>
+                    <select name="priority" id="Priority">
+                        <!-- <option value=""></option> -->
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <p id="priorityError"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <!-- <option value=""></option> -->
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <p id="statusError"></p>
+                </div>
+            </div>
+
+            <label for="date">Due Date *</label>
+            <input type="date" name="date" id="date">
+            <p id="dateError"></p>
+
+            <div class="form-actions">
+                <button type="button" id="cancelBtn">Cancel</button>
+                <button type="submit" id="add">Add Task</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
